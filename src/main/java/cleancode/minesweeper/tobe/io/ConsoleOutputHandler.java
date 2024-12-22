@@ -4,7 +4,10 @@ import cleancode.minesweeper.tobe.GameBoard;
 import cleancode.minesweeper.tobe.GameException;
 
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
+
+import static java.util.stream.Collectors.*;
 
 public class ConsoleOutputHandler implements OutputHandler {
 
@@ -23,7 +26,7 @@ public class ConsoleOutputHandler implements OutputHandler {
         for (int row = 0; row < board.getRowSize(); row++) {
             System.out.printf("%2d  ", row + 1);
             for (int col = 0; col < board.getColSize(); col++) {
-                System.out.print(board.getSign(row, col) + " ");
+                System.out.print(board.getSize(row, col) + " ");
             }
             System.out.println();
         }
@@ -34,7 +37,7 @@ public class ConsoleOutputHandler implements OutputHandler {
         List<String> alphabets = IntStream.range(0, board.getColSize())
             .mapToObj(index -> (char) ('a' + index))
             .map(Object::toString)
-            .toList();
+            .collect(toList());
         return String.join(" ", alphabets);
     }
 
