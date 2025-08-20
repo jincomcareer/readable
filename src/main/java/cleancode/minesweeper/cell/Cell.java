@@ -1,37 +1,29 @@
 package cleancode.minesweeper.cell;
 
-public abstract class Cell {
+//상속 구조는 결합도가 높음 .
+// 부모의 변경이 일어날 경우 자식도 같이 변경되는 상황
+//
+public interface Cell {
     //관심사가 분리되어 있음
     //cell의 일부이기에 옮김
-    protected static final String FLAG_SIGN = "⚑";
-    protected static final String UNCKECKED_SIGN = "□";
+    String FLAG_SIGN = "⚑";
+    String UNCKECKED_SIGN = "□";
 
-    protected boolean isFlagged;
-    protected boolean isOpened;
 
-    public void flag() {
-        this.isFlagged = true;
-    }
+     void flag();
 
-    public boolean isChecked() {
-        return isFlagged || isOpened;
-    }
+    boolean isChecked();
 
-    public abstract boolean isLandMine();
+    boolean isLandMine();
 
-    public void open() {
-        this.isOpened =true;
-    }
+    void open();
+    boolean isOpened();
 
-    public boolean isOpened() {
-        return isOpened;
-    }
-
-    public abstract boolean hasLandMineCount();
+    boolean hasLandMineCount();
 
 
     //지금 셀의 상태가 뭐야?
-    public abstract String getSign();
+    String getSign();
 }
 
 
