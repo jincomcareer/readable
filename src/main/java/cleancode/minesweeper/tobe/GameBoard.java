@@ -1,9 +1,6 @@
 package cleancode.minesweeper.tobe;
 
-import cleancode.minesweeper.cell.Cell;
-import cleancode.minesweeper.cell.EmptyCell;
-import cleancode.minesweeper.cell.LandMineCell;
-import cleancode.minesweeper.cell.NumberCell;
+import cleancode.minesweeper.cell.*;
 import cleancode.minesweeper.tobe.gamelevel.GameLevel;
 
 import java.util.Arrays;
