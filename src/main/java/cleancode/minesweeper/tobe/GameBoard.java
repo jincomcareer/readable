@@ -3,13 +3,11 @@ package cleancode.minesweeper.tobe;
 import cleancode.minesweeper.cell.*;
 import cleancode.minesweeper.tobe.gamelevel.GameLevel;
 import cleancode.minesweeper.tobe.position.CellPosition;
+import cleancode.minesweeper.tobe.position.CellPositions;
 import cleancode.minesweeper.tobe.position.RelativePosition;
 
-import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 import static cleancode.minesweeper.tobe.position.RelativePosition.SURROUNDED_POSITION;
 
@@ -79,35 +77,42 @@ public class GameBoard {
     }
 
     public void initializeGame() {
-        int rowSize = getRowSize();
-        int colSize = getColSize();
-        for (int row = 0; row < rowSize; row++) {
-            for (int col = 0; col < colSize; col++) {
-                board[row][col] = new EmptyCell();
-            }
-        }
-        for (int i = 0; i < landMineCount; i++) {
-            int landMineCol = new Random().nextInt(colSize);
-            int landMineRow = new Random().nextInt(rowSize);
-            board[landMineRow][landMineCol] = new LandMineCell();
-        }
-        for (int row = 0; row < rowSize; row++) {
-            for (int col = 0; col < colSize; col++) {
-                //부정 연산자 안 써도 되는 상황
-                //부정 연산자가 제거할 수 있는 상황이 온다면 best
-                //메서드 자체에 부정의 자체를 넣어ㅏ
-                CellPosition cellPosition = CellPosition.of(row, col);
-                if (isLandMineCellAt(cellPosition)) {
-                    continue;
-                }
-                int count = countNearByandMines(cellPosition);
-                if (count == 0) {
-                    continue;
-                }
-                board[row][col] = new NumberCell(count);
+        CellPositions cellPositions = CellPositions.from(board);
 
+
+        initializeEmptyCells(cellPositions);
+
+        List<CellPosition> landMinePositions =  cellPositions.extractRandomPositions(landMineCount);
+        initializeLandMineCells(landMinePositions);
+
+        List<CellPosition> numberPositionCandidates = cellPositions.subtract(landMinePositions);
+        initializeNumberCells(numberPositionCandidates);
+    }
+
+    private void initializeNumberCells(List<CellPosition> numberPositionCandidates) {
+        for (CellPosition candidatePosition : numberPositionCandidates) {
+            int count = countNearByandMines(candidatePosition);
+            if (count != 0) {
+                updateCellAt(candidatePosition, new NumberCell(count));
             }
         }
+    }
+
+    private void initializeLandMineCells(List<CellPosition> landMinePositions) {
+        for (CellPosition position : landMinePositions) {
+            updateCellAt(position, new LandMineCell());
+        }
+    }
+
+    private void initializeEmptyCells(CellPositions cellPositions) {
+        List<CellPosition> allPositions = cellPositions.getPositions();
+        for (CellPosition position : allPositions) {
+            updateCellAt(position, new EmptyCell());
+        }
+    }
+
+    private void updateCellAt(CellPosition position,Cell cell) {
+        board[position.getRowIndex()][position.getColIndex()] = cell;
     }
 
 //    public void temp(Cell cell) {
@@ -125,12 +130,8 @@ public class GameBoard {
     }
 
     boolean isAllChecked() {
-
-        return Arrays.stream(board)
-                .flatMap(Arrays::stream) //평면화
-                .allMatch(Cell::isChecked);
-        // CLOSED_CELL_SIGN은 이미 상수여서 NPE가 발생 X
-        //getter를 쓰고 싶을 때마다 의미있는 메소드로 구현
+        Cells cells = Cells.from(board);
+        return cells.isAllChecked();
     }
 
     public boolean isInvalidCellPosition(CellPosition cellPosition) {
