@@ -1,8 +1,6 @@
 package cleancode.minesweeper.cell;
 
 public class LandMineCell implements Cell {
-    private static final String LAND_MNE_SIGN = "☼";
-
     private boolean isLandMine;
     private final CellState cellState = CellState.initialize();
 
@@ -36,15 +34,18 @@ public class LandMineCell implements Cell {
         return false;
     }
 
+
+
     @Override
-    public String getSign() {
+    public CellSnapShot getSnapShot() {
+
         if (cellState.isOpened()) {
-            return LAND_MNE_SIGN;
+            return CellSnapShot.ofLandMine();
         }
         if (cellState.isFlagged()) {
-
-            return FLAG_SIGN;
+            return CellSnapShot.ofFlag();
         }
-        return UNCKECKED_SIGN;
+
+        return CellSnapShot.ofUnchecked();
     }
 }

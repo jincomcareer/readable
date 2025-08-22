@@ -3,7 +3,6 @@ package cleancode.minesweeper.cell;
 
 public class EmptyCell implements Cell {
 
-    private static final String ENPTY_SIGN = "■";
     private final CellState cellState = CellState.initialize();
 
 
@@ -37,14 +36,16 @@ public class EmptyCell implements Cell {
         return false;
     }
 
+
     @Override
-    public String getSign() {
+    public CellSnapShot getSnapShot() {
         if (cellState.isOpened()) {
-            return ENPTY_SIGN;
+            return CellSnapShot.ofEmpty();
         }
         if (cellState.isFlagged()) {
-
-            return FLAG_SIGN;
+            return CellSnapShot.ofFlag();
         }
-        return UNCKECKED_SIGN;    }
+
+        return CellSnapShot.ofUnchecked();
+    }
 }

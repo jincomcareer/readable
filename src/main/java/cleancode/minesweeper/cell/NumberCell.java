@@ -37,15 +37,18 @@ public class NumberCell implements Cell {
         return true;
     }
 
+
+
     @Override
-    public String getSign() {
+    public CellSnapShot getSnapShot() {
+
         if (cellState.isOpened()) {
-            return String.valueOf(nearbyLandMineCount);
+            return CellSnapShot.ofNumber(nearbyLandMineCount);
         }
         if (cellState.isFlagged()) {
-
-            return FLAG_SIGN;
+            return CellSnapShot.ofFlag();
         }
-        return UNCKECKED_SIGN;
+
+        return CellSnapShot.ofUnchecked();
     }
 }

@@ -124,10 +124,6 @@ public class GameBoard {
 //
 //    }
 
-    public String getSign(CellPosition cellPosition) {
-        Cell cell = findCell(cellPosition);
-        return cell.getSign();
-    }
 
     boolean isAllChecked() {
         Cells cells = Cells.from(board);
@@ -142,6 +138,11 @@ public class GameBoard {
     }
 
 
+
+    public CellSnapShot getSnapShot(CellPosition cellPosition) {
+        Cell cell = findCell(cellPosition);
+        return cell.getSnapShot();
+    }
     private Cell findCell(CellPosition cellPosition) {
         return board[cellPosition.getRowIndex()][cellPosition.getColIndex()];
     }
@@ -173,7 +174,6 @@ public class GameBoard {
     public int getColSize() {
         return board[0].length;
     }
-
 
 
 }
