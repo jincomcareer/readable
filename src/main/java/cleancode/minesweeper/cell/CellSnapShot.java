@@ -16,7 +16,9 @@ public class CellSnapShot {
     public static CellSnapShot of(CellSnapShotStatus status, int nearbyLandMineCount) {
         return new CellSnapShot(status, nearbyLandMineCount);
     }
-
+    public boolean isSameStatus(CellSnapShotStatus cellSnapShotStatus) {
+        return this.status == cellSnapShotStatus;
+    }
     public static CellSnapShot ofEmpty() {
         return of(EMPTY, 0);
     }
@@ -58,4 +60,6 @@ public class CellSnapShot {
     public int getNearbyLandMineCount() {
         return nearbyLandMineCount;
     }
+
+
 }
