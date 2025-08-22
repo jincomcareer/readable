@@ -6,7 +6,7 @@ import static cleancode.minesweeper.cell.CellSnapShotStatus.*;
 
 public class CellSnapShot {
     private final CellSnapShotStatus status;
-    private final int nearbyLandMineCount;
+    private final int  nearbyLandMineCount;
 
     public CellSnapShot(CellSnapShotStatus status, int nearbyLandMineCount) {
         this.status = status;

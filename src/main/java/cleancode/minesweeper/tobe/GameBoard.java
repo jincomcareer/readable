@@ -79,7 +79,6 @@ public class GameBoard {
     public void initializeGame() {
         CellPositions cellPositions = CellPositions.from(board);
 
-
         initializeEmptyCells(cellPositions);
 
         List<CellPosition> landMinePositions =  cellPositions.extractRandomPositions(landMineCount);
