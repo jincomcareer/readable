@@ -10,6 +10,7 @@ import javax.xml.stream.FactoryConfigurationError;
 import java.util.List;
 import java.util.stream.IntStream;
 
+import static cleancode.minesweeper.cell.CellSnapShotStatus.*;
 import static java.util.stream.Collectors.*;
 
 public class ConsoleOutputHandler implements OutputHandler {
@@ -48,20 +49,20 @@ public class ConsoleOutputHandler implements OutputHandler {
 
     private String decideCellSignFrom(CellSnapShot snapShot) {
         CellSnapShotStatus status = snapShot.getStatus();
-        if(status == CellSnapShotStatus.EMPTY){
+        if(status == EMPTY){
             return EMPTY_SIGN;
         }
-        if(status == CellSnapShotStatus.FLAG){
+        if(status == FLAG){
             return FLAG_SIGN;
         }
-        if(status == CellSnapShotStatus.LAND_MINE){
+        if(status == LAND_MINE){
             return LAND_MNE_SIGN;
         }
-        if(status == CellSnapShotStatus.NUMBER){
+        if(status == NUMBER){
             return String.valueOf(snapShot.getNearbyLandMineCount());
         }
 
-        if(status == CellSnapShotStatus.UNCHECKED){
+        if(status == UNCHECKED){
             return UNCHECKED_SIGN;
         }
 

@@ -2,21 +2,15 @@ package cleancode.minesweeper.cell;
 
 import java.util.Objects;
 
+import static cleancode.minesweeper.cell.CellSnapShotStatus.*;
+
 public class CellSnapShot {
     private final CellSnapShotStatus status;
-    private final int nearbyLandMineCount;
+    private final int  nearbyLandMineCount;
 
     public CellSnapShot(CellSnapShotStatus status, int nearbyLandMineCount) {
         this.status = status;
         this.nearbyLandMineCount = nearbyLandMineCount;
-    }
-
-    public CellSnapShotStatus getStatus() {
-        return status;
-    }
-
-    public int getNearbyLandMineCount() {
-        return nearbyLandMineCount;
     }
 
     public static CellSnapShot of(CellSnapShotStatus status, int nearbyLandMineCount) {
@@ -24,24 +18,24 @@ public class CellSnapShot {
     }
 
     public static CellSnapShot ofEmpty() {
-        return of(CellSnapShotStatus.EMPTY, 0);
+        return of(EMPTY, 0);
     }
 
 
     public static CellSnapShot ofFlag() {
-        return of(CellSnapShotStatus.FLAG, 0);
+        return of(FLAG, 0);
     }
 
     public static CellSnapShot ofLandMine() {
-        return of(CellSnapShotStatus.LAND_MINE, 0);
+        return of(LAND_MINE, 0);
     }
 
     public static CellSnapShot ofNumber(int nearbyLandMineCount) {
-        return of(CellSnapShotStatus.NUMBER, nearbyLandMineCount);
+        return of(NUMBER, nearbyLandMineCount);
     }
 
     public static CellSnapShot ofUnchecked() {
-        return of(CellSnapShotStatus.UNCHECKED, 0);
+        return of(UNCHECKED, 0);
     }
 
     @Override
@@ -55,5 +49,13 @@ public class CellSnapShot {
     @Override
     public int hashCode() {
         return Objects.hash(status, nearbyLandMineCount);
+    }
+
+    public CellSnapShotStatus getStatus() {
+        return status;
+    }
+
+    public int getNearbyLandMineCount() {
+        return nearbyLandMineCount;
     }
 }

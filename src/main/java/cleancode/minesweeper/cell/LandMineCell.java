@@ -1,7 +1,6 @@
 package cleancode.minesweeper.cell;
 
 public class LandMineCell implements Cell {
-    private boolean isLandMine;
     private final CellState cellState = CellState.initialize();
 
     @Override
