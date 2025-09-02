@@ -7,7 +7,6 @@ public interface Cell {
     //관심사가 분리되어 있음
     //cell의 일부이기에 옮김
 
-
      void flag();
 
     boolean isChecked();

@@ -1,6 +1,7 @@
 package cleancode.minesweeper.cell;
 
 
+// abstract를 사용하여 조합으로 변경
 public class EmptyCell implements Cell {
 
     private final CellState cellState = CellState.initialize();
