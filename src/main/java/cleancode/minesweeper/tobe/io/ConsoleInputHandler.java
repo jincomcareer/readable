@@ -7,6 +7,10 @@ import cleancode.minesweeper.user.UserAction;
 
 import java.util.Scanner;
 
+// DIP
+// 콘솔이냐 웹이냐에 따라 달라짐 - 출력 로직이 다름
+// 문제 : 출력이 변경되는데 직접적으로 변경 = 확장성이 낮음
+// 해결 :  interface(고수준) 변경하여 고수준으로 변경함으로써 확장성을 가지게 함 
 public class ConsoleInputHandler implements InputHandler {
 
     public static final Scanner SCANNER = new Scanner(System.in);
