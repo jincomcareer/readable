@@ -59,7 +59,6 @@ public class Minesweeper implements GameInitializable, GameRunnable {
                 actOnCell(cellInput, userActionInput);
             } catch (GameException e) {
                 outputHandler.showExceptionMessage(e);
-                //consoleOutputHandler.printExceptionMessage(e.getMessage());
             } catch (Exception e) {
                 //예외상황에 대한 ㅇ
                 outputHandler.showSimpleMessage("프로그램에 문제 생김");
@@ -146,11 +145,6 @@ public class Minesweeper implements GameInitializable, GameRunnable {
 
 
     //alt +f8 디버그 : 실제 값 어떻게 됨?
-
-
-
-
-
 
 
 
