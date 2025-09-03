@@ -6,9 +6,6 @@ package cleancode.minesweeper.cell;
 public interface Cell {
     //관심사가 분리되어 있음
     //cell의 일부이기에 옮김
-    String FLAG_SIGN = "⚑";
-    String UNCKECKED_SIGN = "□";
-
 
      void flag();
 
@@ -21,9 +18,8 @@ public interface Cell {
 
     boolean hasLandMineCount();
 
+    CellSnapShot getSnapShot();
 
-    //지금 셀의 상태가 뭐야?
-    String getSign();
 }
 
 

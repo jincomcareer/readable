@@ -1,16 +1,19 @@
 package cleancode.minesweeper.tobe.io;
 
+import cleancode.minesweeper.cell.CellSnapShot;
 import cleancode.minesweeper.tobe.GameBoard;
 import cleancode.minesweeper.tobe.GameException;
+import cleancode.minesweeper.tobe.io.sign.*;
 import cleancode.minesweeper.tobe.position.CellPosition;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import static java.util.stream.Collectors.*;
 
 public class ConsoleOutputHandler implements OutputHandler {
+    private final CellSignFinder cellSignFinder = new CellSignFinder();
+
 
     @Override
     public void showGameStartComments() {
@@ -28,18 +31,23 @@ public class ConsoleOutputHandler implements OutputHandler {
             System.out.printf("%2d  ", row + 1);
             for (int col = 0; col < board.getColSize(); col++) {
                 CellPosition cellPosition = CellPosition.of(row, col);
-                System.out.print(board.getSign(cellPosition) + " ");
+                CellSnapShot snapShot = board.getSnapShot(cellPosition);
+                //String cellSign = cellSignFinder.findCellSignFrom(snapShot);
+                String cellSign = CellSignProvider.findCellSignFrom(snapShot); //enum 활용
+                System.out.print(cellSign + " ");
             }
             System.out.println();
         }
         System.out.println();
     }
 
+
+
     private String generateColAlphabets(GameBoard board) {
         List<String> alphabets = IntStream.range(0, board.getColSize())
-            .mapToObj(index -> (char) ('a' + index))
-            .map(Object::toString)
-            .collect(toList());
+                .mapToObj(index -> (char) ('a' + index))
+                .map(Object::toString)
+                .collect(toList());
         return String.join(" ", alphabets);
     }
 

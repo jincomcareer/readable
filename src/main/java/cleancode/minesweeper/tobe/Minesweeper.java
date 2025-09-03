@@ -2,10 +2,12 @@ package cleancode.minesweeper.tobe;
 
 import cleancode.minesweeper.game.GameInitializable;
 import cleancode.minesweeper.game.GameRunnable;
+import cleancode.minesweeper.tobe.config.GameConfig;
 import cleancode.minesweeper.tobe.gamelevel.GameLevel;
 import cleancode.minesweeper.tobe.io.InputHandler;
 import cleancode.minesweeper.tobe.io.OutputHandler;
 import cleancode.minesweeper.tobe.position.CellPosition;
+import cleancode.minesweeper.user.UserAction;
 
 //모든 게임로직 여기다 둠
 //입출력 로직 분리
@@ -26,10 +28,10 @@ public class Minesweeper implements GameInitializable, GameRunnable {
 
     //입출력과 관련된 로직은 여기서 관리
 
-    public Minesweeper(GameLevel gameLevel, InputHandler inputHandler, OutputHandler outputHandler) {
-        gameBoard = new GameBoard(gameLevel);
-        this.inputHandler = inputHandler;
-        this.outputHandler = outputHandler;
+    public Minesweeper(GameConfig gameConfig) {
+        gameBoard = new GameBoard(gameConfig.getGameLevel());
+        this.inputHandler = gameConfig.getInputHandler();
+        this.outputHandler = gameConfig.getOutputHandler();
     }
 
     @Override
@@ -53,10 +55,9 @@ public class Minesweeper implements GameInitializable, GameRunnable {
                 }
 
                 CellPosition cellInput = getCellInputFromUser();
-                String userActionInput = getUserActionInputFromUser();
+                UserAction userAction = getUserActionInputFromUser();
 
-
-                actOnCell(cellInput, userActionInput);
+                actOnCell(cellInput, userAction);
             } catch (GameException e) {
                 outputHandler.showExceptionMessage(e);
             } catch (Exception e) {
@@ -66,17 +67,17 @@ public class Minesweeper implements GameInitializable, GameRunnable {
         }
     }
 
-    private void actOnCell(CellPosition cellPosition, String userActionInput) {
+    private void actOnCell(CellPosition cellPosition, UserAction userAction) {
         //한줄이여도 추상화 함
         //의미가 더 중요
 
-        if (doesUserChooesToPlantFlag(userActionInput)) {
+        if (doesUserChooesToPlantFlag(userAction)) {
             gameBoard.flagAt(cellPosition);
             checkIfGameIsOver();
             return;
         }
 
-        if (docesUserChooseToOpenCell(userActionInput)) {
+        if (docesUserChooseToOpenCell(userAction)) {
             if (gameBoard.isLandMineCellAt(cellPosition)) {
                 gameBoard.openAt(cellPosition);
                 changeGameStatusToLose();
@@ -96,18 +97,18 @@ public class Minesweeper implements GameInitializable, GameRunnable {
         gameStatus = -1;
     }
 
-    private boolean docesUserChooseToOpenCell(String userActionInput) {
-        return userActionInput.equals("1");
+    private boolean docesUserChooseToOpenCell(UserAction userAction) {
+        return userAction == UserAction.OPEN;
     }
 
-    private boolean doesUserChooesToPlantFlag(String userActionInput) {
-        return userActionInput.equals("2");
+    private boolean doesUserChooesToPlantFlag(UserAction userAction) {
+        return userAction == UserAction.FLAG;
     }
 
 
-    private String getUserActionInputFromUser() {
+    private UserAction getUserActionInputFromUser() {
         outputHandler.showCommentForUserAction();
-        return inputHandler.getUserInput();
+        return inputHandler.getUserActionFromUser();
     }
 
     private CellPosition getCellInputFromUser() {
