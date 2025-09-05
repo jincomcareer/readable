@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
 
+//일급 컬렉션
 public class CellPositions {
 
     private final List<CellPosition> positions;
@@ -32,6 +33,7 @@ public class CellPositions {
     }
 
     public List<CellPosition> subtract(List<CellPosition> positionsListToSubtract) {
+        //외부에서 참조할 수 없도록 하기 위함
         List<CellPosition> cellPositions = new ArrayList<>(positions);
         CellPositions positionsToSubtract = CellPositions.of(positionsListToSubtract);
 

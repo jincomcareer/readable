@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 //일급 컬렉션 - 필드가 1개
+// 재활용성도 있음
 public class Cells {
     private final List<Cell> cells;
 
