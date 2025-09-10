@@ -2,7 +2,6 @@ package cleancode.minesweeper.tobe;
 
 //인덱스만 관리하여 책임 분리
 public class BoardIndexConvert {
-    private static final int BOARD_ROW_SIZE = 8;
     private static final char BASE_CHAR_FOR_COL = 'a';
 
     public int getSelectedRowIndex(String cellInput) {

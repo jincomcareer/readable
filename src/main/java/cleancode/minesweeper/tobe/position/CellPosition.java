@@ -2,6 +2,8 @@ package cleancode.minesweeper.tobe.position;
 
 import java.util.Objects;
 
+//Value Object
+// 둘이 묶을 수 있지 않을 까 ?
 public class CellPosition {
     //불변성을 위해
     private final int rowIndex;

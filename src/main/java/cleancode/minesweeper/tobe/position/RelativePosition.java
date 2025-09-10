@@ -3,6 +3,7 @@ package cleancode.minesweeper.tobe.position;
 import java.util.List;
 import java.util.Objects;
 
+//Value Object
 //상대좌표
 public class RelativePosition {
     public static final  List<RelativePosition> SURROUNDED_POSITION = List.of(
