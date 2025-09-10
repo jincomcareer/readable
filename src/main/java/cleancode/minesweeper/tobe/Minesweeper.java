@@ -3,7 +3,6 @@ package cleancode.minesweeper.tobe;
 import cleancode.minesweeper.game.GameInitializable;
 import cleancode.minesweeper.game.GameRunnable;
 import cleancode.minesweeper.tobe.config.GameConfig;
-import cleancode.minesweeper.tobe.gamelevel.GameLevel;
 import cleancode.minesweeper.tobe.io.InputHandler;
 import cleancode.minesweeper.tobe.io.OutputHandler;
 import cleancode.minesweeper.tobe.position.CellPosition;
@@ -18,12 +17,13 @@ public class Minesweeper implements GameInitializable, GameRunnable {
     //난이도가 조정될 때마다 인터페이스의 구현체로 변경된 난이도로 구현
     private static final int BOARD_ROW_SIZE = 8;
     private static final int BOARD_COL_SIZE = 10;
-    private int gameStatus = 0; // 0: 게임 중, 1: 승리, -1: 패배
     private final GameBoard gameBoard;
     private final BoardIndexConvert boardIndexConvert = new BoardIndexConvert();
 
     private final InputHandler inputHandler;
     private final OutputHandler outputHandler;
+
+    private GameStatus gameStatus;
 
 
     //입출력과 관련된 로직은 여기서 관리
@@ -32,27 +32,23 @@ public class Minesweeper implements GameInitializable, GameRunnable {
         gameBoard = new GameBoard(gameConfig.getGameLevel());
         this.inputHandler = gameConfig.getInputHandler();
         this.outputHandler = gameConfig.getOutputHandler();
+        gameStatus = GameStatus.IN_PROGRESS; //초기화
     }
 
     @Override
     public void initialize() {
         gameBoard.initializeGame();
+        gameStatus = GameStatus.IN_PROGRESS;
+        
     }
 
     @Override
     public void run() {
         outputHandler.showGameStartComments();
-        while (true) {
+        while (gameBoard.isInProgress())  {
             try {
                 outputHandler.showBoard(gameBoard);
-                if (doesUserWinTheGame()) {
-                    outputHandler.showGameWinningComment();
-                    break;
-                }
-                if (doesUserLoseTheGame()) {
-                    outputHandler.showGameLosingComment();
-                    break;
-                }
+
 
                 CellPosition cellInput = getCellInputFromUser();
                 UserAction userAction = getUserActionInputFromUser();
@@ -66,27 +62,28 @@ public class Minesweeper implements GameInitializable, GameRunnable {
                 outputHandler.showSimpleMessage("프로그램에 문제 생김");
             }
         }
+        outputHandler.showBoard(gameBoard);
+
+        if (gameBoard.isWinStatus()) {
+            outputHandler.showGameWinningComment();
+        }
+        if (gameBoard.isLoseStatus()) {
+            outputHandler.showGameLosingComment();
+        }
     }
 
     private void actOnCell(CellPosition cellPosition, UserAction userAction) {
         //한줄이여도 추상화 함
         //의미가 더 중요
 
-        if (doesUserChooesToPlantFlag(userAction)) {
+        if (doesUserChooseToPlantFlag(userAction)) {
             gameBoard.flagAt(cellPosition);
-            checkIfGameIsOver();
             return;
         }
 
-        if (docesUserChooseToOpenCell(userAction)) {
-            if (gameBoard.isLandMineCellAt(cellPosition)) {
-                gameBoard.openAt(cellPosition);
-                changeGameStatusToLose();
-                return;
-            }
+        if (doesUserChooseToOpenCell(userAction)) {
+            gameBoard.openAt(cellPosition);
 
-            gameBoard.openSurroundedCells(cellPosition);
-            checkIfGameIsOver();
             return;
         }
         throw new GameException("잘못된 번호를 선택하셨습니다.");
@@ -94,15 +91,12 @@ public class Minesweeper implements GameInitializable, GameRunnable {
     }
 
 
-    private void changeGameStatusToLose() {
-        gameStatus = -1;
-    }
 
-    private boolean docesUserChooseToOpenCell(UserAction userAction) {
+    private boolean doesUserChooseToOpenCell(UserAction userAction) {
         return userAction == UserAction.OPEN;
     }
 
-    private boolean doesUserChooesToPlantFlag(UserAction userAction) {
+    private boolean doesUserChooseToPlantFlag(UserAction userAction) {
         return userAction == UserAction.FLAG;
     }
 
@@ -123,23 +117,14 @@ public class Minesweeper implements GameInitializable, GameRunnable {
     }
 
     private boolean doesUserLoseTheGame() {
-        return gameStatus == -1;
+        return gameStatus == GameStatus.LOSE;
     }
 
     private boolean doesUserWinTheGame() {
-        return gameStatus == 1;
+        return gameStatus == GameStatus.WIN;
     }
 
-    //한 메서드안에 두가지 이상의 기능이 있을때, 이이름이 다 포괄해서 담을 수 있는가 ?
-    private void checkIfGameIsOver() {
-        if (gameBoard.isAllChecked()) {
-            changeGameStatusToWin();
-        }
-    }
 
-    private void changeGameStatusToWin() {
-        gameStatus = 1;
-    }
 
 
     //리펙토링 현명하게 하기
