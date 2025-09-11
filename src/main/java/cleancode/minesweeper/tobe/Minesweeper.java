@@ -3,7 +3,6 @@ package cleancode.minesweeper.tobe;
 import cleancode.minesweeper.game.GameInitializable;
 import cleancode.minesweeper.game.GameRunnable;
 import cleancode.minesweeper.tobe.config.GameConfig;
-import cleancode.minesweeper.tobe.gamelevel.GameLevel;
 import cleancode.minesweeper.tobe.io.InputHandler;
 import cleancode.minesweeper.tobe.io.OutputHandler;
 import cleancode.minesweeper.tobe.position.CellPosition;
@@ -71,7 +70,7 @@ public class Minesweeper implements GameInitializable, GameRunnable {
         //한줄이여도 추상화 함
         //의미가 더 중요
 
-        if (doesUserChooesToPlantFlag(userAction)) {
+        if (doesUserChooseToPlantFlag(userAction)) {
             gameBoard.flagAt(cellPosition);
             checkIfGameIsOver();
             return;
@@ -101,7 +100,7 @@ public class Minesweeper implements GameInitializable, GameRunnable {
         return userAction == UserAction.OPEN;
     }
 
-    private boolean doesUserChooesToPlantFlag(UserAction userAction) {
+    private boolean doesUserChooseToPlantFlag(UserAction userAction) {
         return userAction == UserAction.FLAG;
     }
 
