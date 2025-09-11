@@ -14,6 +14,7 @@ import static cleancode.minesweeper.tobe.position.RelativePosition.SURROUNDED_PO
 public class GameBoard {
     private final Cell[][] board;
     private final int landMineCount;
+    private GameStatus gameStatus;
 
 //    public GameBoard(int rowSize,int colSize) {
 //        board = new Cell[rowSize][colSize];
@@ -26,17 +27,31 @@ public class GameBoard {
         int colSize = gameLevel.getColSize();
         board = new Cell[rowSize][colSize];
         landMineCount = gameLevel.getLandMineCount();
+        initializeGameStatus();
     }
 
     public void flagAt(CellPosition cellPosition) {
         Cell cell = findCell(cellPosition);
         cell.flag();
+        checkIfGameIsOver();
+
+    }
+
+    //한 메서드안에 두가지 이상의 기능이 있을때, 이이름이 다 포괄해서 담을 수 있는가 ?
+    private void checkIfGameIsOver() {
+        if (isAllChecked()) {
+            changeGameStatusToWin();
+        }
+    }
+
+    private void changeGameStatusToWin() {
+        gameStatus = GameStatus.WIN;
     }
 
     public boolean isLandMineCellAt(CellPosition cellPosition) {
         return findCell(cellPosition).isLandMine();
     }
-    public void openAt(CellPosition cellPosition) {
+    public void openAtOneCell(CellPosition cellPosition) {
         Cell cell = findCell(cellPosition);
         cell.open();
     }
@@ -51,7 +66,7 @@ public class GameBoard {
         if (isLandMineCellAt(cellPosition)) {
             return;
         }
-        openAt(cellPosition);
+        openAtOneCell(cellPosition);
 
         if (doesCellHaveLandMineCount(cellPosition)) {
             return;
@@ -59,7 +74,7 @@ public class GameBoard {
 
         List<CellPosition> surroundedPositions = calculateSurroundedPositions(cellPosition, getRowSize(), getColSize());
         surroundedPositions.forEach(this::openSurroundedCells);
-
+        checkIfGameIsOver();
 
     }
 
@@ -77,6 +92,8 @@ public class GameBoard {
     }
 
     public void initializeGame() {
+        initializeGameStatus();
+
         CellPositions cellPositions = CellPositions.from(board);
 
         initializeEmptyCells(cellPositions);
@@ -86,6 +103,10 @@ public class GameBoard {
 
         List<CellPosition> numberPositionCandidates = cellPositions.subtract(landMinePositions);
         initializeNumberCells(numberPositionCandidates);
+    }
+
+    private void initializeGameStatus() {
+        gameStatus = GameStatus.IN_PROGRESS;
     }
 
     private void initializeNumberCells(List<CellPosition> numberPositionCandidates) {
@@ -175,4 +196,28 @@ public class GameBoard {
     }
 
 
+    public boolean isInProgress() {
+       return gameStatus == GameStatus.IN_PROGRESS;
+    }
+
+    public void openAt(CellPosition cellPosition) {
+        if (isLandMineCellAt(cellPosition)) {
+            openAtOneCell(cellPosition);
+            changeGameStatusToLose();
+            return;
+        }
+
+        openSurroundedCells(cellPosition);
+    }
+    private void changeGameStatusToLose() {
+        gameStatus = GameStatus.LOSE;
+    }
+
+    public boolean isWinStatus() {
+        return gameStatus == GameStatus.WIN;
+    }
+
+    public boolean isLoseStatus() {
+        return gameStatus == GameStatus.LOSE;
+    }
 }

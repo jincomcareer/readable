@@ -6,7 +6,6 @@ public class BoardIndexConvert {
 
     public int getSelectedRowIndex(String cellInput) {
         String cellInputRow = cellInput.substring(1);
-
         return convertRowFrom(cellInputRow);
     }
 
